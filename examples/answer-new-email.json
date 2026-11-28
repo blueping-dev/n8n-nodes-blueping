@@ -1,0 +1,56 @@
+{
+  "name": "Answer each new email",
+  "nodes": [
+    {
+      "parameters": {
+        "inboxId": ""
+      },
+      "id": "0f6b4c55-6d1c-4c8e-9e43-2f0b6f2a9c11",
+      "name": "Blueping Trigger",
+      "type": "n8n-nodes-blueping.bluepingTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "webhookId": "5a8f2c9e-3b7d-4e61-a0c4-7d9e1f2b3a45",
+      "credentials": {
+        "bluepingApi": {
+          "id": "",
+          "name": "Blueping API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "reply",
+        "messageId": "={{ $json.id }}",
+        "text": "=Thanks, we got your email about \"{{ $json.subject }}\" and will answer soon.",
+        "replyOptions": {}
+      },
+      "id": "8c2d7e14-9a3b-4f05-b6e2-1c4d5e6f7a80",
+      "name": "Blueping",
+      "type": "n8n-nodes-blueping.blueping",
+      "typeVersion": 1,
+      "position": [240, 0],
+      "credentials": {
+        "bluepingApi": {
+          "id": "",
+          "name": "Blueping API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Blueping Trigger": {
+      "main": [
+        [
+          {
+            "node": "Blueping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {}
+}

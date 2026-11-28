@@ -1,0 +1,19 @@
+{
+	"node": "n8n-nodes-blueping",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication", "Development"],
+	"alias": ["Email", "Inbox", "Mailbox", "Verification Code", "OTP", "AI Agent"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://blueping.dev/docs/api"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://www.npmjs.com/package/n8n-nodes-blueping"
+			}
+		]
+	}
+}

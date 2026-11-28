@@ -1,0 +1,70 @@
+{
+  "name": "n8n-nodes-blueping",
+  "version": "1.0.0",
+  "description": "Email inboxes for AI agents in n8n: create an agent inbox, send and reply, wait for a verification code or OTP, and start a workflow when new mail arrives. The Blueping node works as a tool for the AI Agent node.",
+  "license": "MIT",
+  "homepage": "https://blueping.dev/integrations",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blueping-dev/n8n-nodes-blueping.git"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "blueping",
+    "email",
+    "email-api",
+    "inbox",
+    "email-inbox",
+    "ai-agents",
+    "agent-email",
+    "ai-agent-email",
+    "agent-inbox",
+    "verification-code",
+    "otp",
+    "webhook"
+  ],
+  "author": {
+    "name": "Blueping",
+    "email": "hello@blueping.dev"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease",
+    "pretest": "npm run build",
+    "test": "node --test test/*.test.mjs",
+    "test:live": "npm run build && node test/repo-live.mjs",
+    "check": "npm run lint && npm test"
+  },
+  "files": [
+    "dist",
+    "!dist/tsconfig.tsbuildinfo"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/BluepingApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Blueping/Blueping.node.js",
+      "dist/nodes/Blueping/BluepingTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "0.56.4",
+    "eslint": "9.39.4",
+    "n8n-workflow": "2.47.2",
+    "prettier": "3.8.3",
+    "release-it": "20.2.0",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
